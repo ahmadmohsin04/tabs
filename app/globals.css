@@ -1,27 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Wallet adapter overrides */
+.wallet-adapter-button {
+  font-family: 'Space Mono', monospace !important;
+  background: #00ff88 !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  height: 44px !important;
+  padding: 0 20px !important;
 }
+
+.wallet-adapter-button:hover {
+  background: #00cc6a !important;
+}
+
+.wallet-adapter-button-trigger {
+  background: #00ff88 !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: #111111 !important;
+  border: 1px solid #1f1f1f !important;
+  border-radius: 0 !important;
+}
+
+.wallet-adapter-modal-title {
+  font-family: 'Space Mono', monospace !important;
+  color: #ffffff !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: #1f1f1f !important;
+  color: #ffffff !important;
+  border: 1px solid #1f1f1f !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background: #2a2a2a !important;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #1f1f1f; }
+
+@keyframes green-flash {
+  0% { background: #0a0a0a; }
+  30% { background: rgba(0, 255, 136, 0.08); }
+  100% { background: #0a0a0a; }
+}
+.green-flash { animation: green-flash 0.8s ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fade-in 0.4s ease-out both; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.25); }
+}
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
